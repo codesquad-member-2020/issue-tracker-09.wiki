@@ -1,5 +1,7 @@
 ## 이슈트래커 API
 
+[API 명세서 편집 문서](https://docs.google.com/spreadsheets/d/1wi9wreNqXpQay3zbV8c5xKfuwmqc34AqN-yhB3a_tmE/edit#gid=0)
+
 ### 로그인
 1. 로그인 (OAuth)
     - GitHub

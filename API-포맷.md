@@ -14,7 +14,67 @@ GET {url}
 Response
 ```
 ```
+---
+## 이슈
+### 1. 이슈 상세보기
 
+Request
+
+```
+{url}/issues/1/detail
+```
+
+Response
+```
+{
+    "issueId": 1,
+    "title": "issue 1",
+    "contents": "first issue blabla",
+    "author": "Solar",
+    "open": true,
+    "comments": [
+        {
+            "id": 1,
+            "author": "Poogle",
+            "contents": "Good!!",
+            "created": "2020-06-19 13:01:23"
+        },
+        {
+            "id": 2,
+            "author": "Solar",
+            "contents": "OKOK!!",
+            "created": "2020-06-19 13:21:34"
+        },
+        {
+            "id": 3,
+            "author": "Poogle",
+            "contents": "Hi!!",
+            "created": "2020-06-19 13:34:11"
+        }
+    ],
+    "labels": [
+        {
+            "id": 1,
+            "title": "TEAM",
+            "colorCode": "#123aaa"
+        },
+        {
+            "id": 2,
+            "title": "BE",
+            "colorCode": "#008672"
+        }
+    ],
+    "milestones": {
+        "id": 1,
+        "title": "changed",
+        "dueOn": "2020-06-20",
+        "numberOfOpenIssue": 1,
+        "numberOfClosedIssue": 0
+    }
+}
+```
+
+---
 
 ## 레이블
 ### 1. 목록

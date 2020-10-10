@@ -10,9 +10,16 @@ Request
 ```
 GET {url}
 ```
-
 Response
 ```
+Response Header
+
+KEY: Authorization
+VALUE: Bearer {token}
+
+Response Body
+
+login
 ```
 ---
 ## 이슈
@@ -181,6 +188,79 @@ Response
         "dueOn": "2020-06-20",
         "numberOfOpenIssue": 11,
         "numberOfClosedIssue": 1
+    }
+]
+```
+### 2. 생성
+Request
+```
+POST {url}/milestones
+
+{
+    "title": "2 WEEK",
+    "contents": "2주차 목표입니다.",
+    "dueOn": "2020-06-13"
+}
+```
+Response
+```
+성공 : 201 Created
+실패 : 422 Unprocessable Entity
+```
+
+### 3. 수정
+Request
+```
+PUT {url}/milestones/{milestone-id}
+
+{
+    "title": "2 WEEK",
+    "contents": "2주차 목표입니다.",
+    "dueOn": "2020-06-13"
+}
+```
+Response
+```
+성공 : 204 No Content
+실패 : 
+422 Unprocessable Entity (Not null인 title이 null인 상태로 요청)
+Title can't be blank
+
+404 Not Found (존재하지 않는 milestone id로 요청했을 때)
+Milestone doesn't exist
+```
+
+### 4. 삭제
+Request
+```
+DELETE {url}/milestones/{milestone-id}
+```
+Response
+```
+성공 : 204 No Content
+실패 : 404 Not Found (존재하지 않는 milestone id로 요청했을 때)
+Milestone doesn't exist
+```
+### 5. 선택 목록
+Request
+```
+GET {url}/milestones/picker
+```
+Response
+```
+성공 : 200 
+[
+    {
+        "id": 1,
+        "title": "1 WEEK"
+    },
+    {
+        "id": 2,
+        "title": "2 WEEK"
+    },
+    {
+        "id": 3,
+        "title": "3 WEEK"
     }
 ]
 ```
